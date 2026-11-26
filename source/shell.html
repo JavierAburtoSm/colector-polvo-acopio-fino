@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111722">
+<title>Colector de Polvo · Acopio Fino</title>
+<style>
+:root{color-scheme:dark;--bg:#111722;--panel:#171f2c;--edge:#303e50;--muted:#aabacf;--text:#edf3f8;--cyan:#5ce1e0;--gold:#f4c477;--red:#ff827e;--green:#7be6aa;font:16px/1.45 'Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text)}
+header,main{max-width:1460px;margin:auto;padding:0 clamp(12px,3vw,34px)}
+header{display:flex;justify-content:space-between;align-items:end;gap:16px;padding-top:22px;padding-bottom:16px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(1.6rem,4vw,2.35rem);line-height:1.12;letter-spacing:-.035em}
+h2{font-size:1.18rem} h3{font-size:1.02rem}
+.kicker{color:var(--cyan);font-weight:650;font-size:.86rem;margin-bottom:4px}
+.muted,.notice{color:var(--muted);font-size:.88rem}
+.notice{border:1px solid #544b3d;background:#26241f;color:#ebcf9e;padding:9px 12px;border-radius:9px;margin-bottom:14px}
+button,input,select,textarea{font:inherit;border:1px solid var(--edge);border-radius:8px;background:#202a39;color:var(--text);min-height:44px;padding:8px 11px}
+button{cursor:pointer;font-weight:600}
+button:hover{border-color:var(--cyan)}
+button[aria-pressed=true],.primary{background:#163937;color:#a3fff7;border-color:#51bcb6}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+input,select,textarea{width:100%}
+textarea{min-height:76px;resize:vertical}
+a{color:var(--cyan);overflow-wrap:anywhere}
+main{padding-bottom:25px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,354px);gap:14px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--edge);border-radius:12px;min-width:0;overflow:hidden}
+.tools,.stats,.row,.tabs,.legend{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tools{padding:10px}
+.tools .primary{flex:1 1 auto}
+#viewport{height:clamp(375px,60vh,670px);position:relative;background:#101824}
+canvas{display:block;touch-action:none;width:100%;height:100%;cursor:grab}
+canvas:active{cursor:grabbing}
+.scene-label{pointer-events:none;position:absolute;top:12px;left:12px;padding:5px 9px;font-size:.85rem;background:#111925e8;border:1px solid var(--edge);border-radius:8px;color:var(--text)}
+.zoom{position:absolute;right:10px;top:10px;display:grid;gap:5px}
+.zoom button{width:45px;padding:1px;font-size:1.15rem;background:#1a2738f0}
+.scene-actions{position:absolute;bottom:10px;left:10px;display:flex;gap:6px}
+.scene-actions button{background:#1a2738f0;font-size:.87rem}
+button[hidden]{display:none}
+.legend{border-top:1px solid var(--edge);padding:10px 12px;font-size:.84rem;color:var(--muted)}
+.legend span::before{content:'';display:inline-block;width:9px;height:9px;margin-right:5px;border-radius:2px;background:var(--swatch);vertical-align:1px}
+.legend .help{margin-left:auto}
+.aside{padding:13px;display:grid;gap:12px}
+.aside label,.field{display:grid;gap:5px;font-size:.88rem;color:var(--muted)}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat{flex:1;min-width:68px;border:1px solid var(--edge);border-radius:8px;padding:7px 8px;background:#121a26;font-size:.75rem;color:var(--muted)}
+.stats{align-items:stretch}
+.stat b{display:block;font-size:1.15rem;color:var(--text)}
+.stat b small{white-space:nowrap;font-size:.75rem;color:var(--muted)}
+#list{display:grid;gap:5px;max-height:190px;overflow:auto;overscroll-behavior:contain}
+#list button{display:flex;justify-content:space-between;align-items:center;gap:6px;text-align:left;background:#121a26;line-height:1.26}
+#list button[aria-pressed=true]{border-color:var(--cyan);background:#16302f}
+#list small{display:block;color:var(--muted);font-weight:400;margin-top:2px}
+.dot{flex:0 0 auto;width:9px;height:9px;border-radius:50%}
+.card{padding-top:11px;border-top:1px solid var(--edge);display:grid;gap:8px}
+.card:empty{display:none}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;margin:0;font-size:.87rem}
+dt{color:var(--muted)} dd{margin:0;overflow-wrap:anywhere}
+#feedback{min-height:1.3em;color:var(--cyan);font-size:.86rem}
+details.summary{margin-top:14px;padding:12px}
+summary{cursor:pointer;font-weight:650}
+#plans{margin-top:10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 16px}
+#plans a{padding:7px 1px;font-size:.88rem}
+.capture{max-width:100%;max-height:150px;border-radius:8px}
+.hist{max-height:140px;overflow:auto;margin:6px 0;padding-left:20px;font-size:.82rem;color:var(--muted)}
+[hidden]{display:none!important}
+:root{--bg:#0c1320;--panel:#132032;--edge:#2b3e55;--muted:#aabed2;--cyan:#71e5da}
+header{align-items:center}
+.contexts{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.contexts button{white-space:nowrap}
+.notice{background:#1c2635;border-color:#394b62;color:#d9e3ed}
+.stat{background:#101b2a}
+.stat b{font-variant-numeric:tabular-nums}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.quick button{height:100%;min-height:52px}
+.quick .missing{background:#412632;border-color:#8d5261;color:#ffd1d2}
+.quick .done{background:#183b35;border-color:#458670;color:#abf0cf}
+.office-card{display:grid;gap:9px;padding:10px;border:1px solid var(--edge);border-radius:9px;background:#101b2a}
+.reference-preview{display:grid;gap:9px;margin-top:14px}
+.reference-preview img{max-width:100%;max-height:370px;background:#fff;object-fit:contain;border-radius:8px}
+#connection{color:var(--muted);font-size:.86rem;margin-top:5px}
+#login{border:1px solid var(--edge);background:#152237;color:var(--text);border-radius:12px;padding:20px;width:min(400px,95vw)}
+#login form{display:grid;gap:10px}
+#login::backdrop{background:#080c16dd}
+#loginError{color:#ffb9b9}
+#drawing{border:1px solid var(--edge);background:#152237;color:var(--text);border-radius:12px;width:min(900px,96vw);padding:14px}
+#drawing .row{justify-content:space-between}
+#drawing img{width:100%;max-height:70vh;object-fit:contain;background:white;border-radius:7px;margin-top:9px}
+#drawing::backdrop{background:#080c16dd}
+@media(max-width:790px){
+ header{align-items:start;padding-top:16px}
+ header>.muted{display:none}
+ header{flex-wrap:wrap;gap:9px}
+ .contexts button{min-height:38px;font-size:.86rem}
+ .layout{grid-template-columns:1fr}
+ #viewport{height:clamp(275px,42svh,420px)}
+ .tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:7px;gap:5px}
+ .tools button{padding-inline:8px;font-size:.87rem}
+ .tools .primary,.tools #all{grid-column:span 2}
+ .legend .help{margin-left:0;flex-basis:100%}
+ #plans{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header>
+  <div><p class="kicker">Acopio Fino · Seguimiento de montaje</p><h1>Colector de polvo</h1></div>
+  <div>
+    <div class="contexts"><button id="terrain" aria-pressed="true">Terreno</button><button id="office" aria-pressed="false">Oficina</button><button id="signInButton" hidden>Ingresar</button><button id="logout" hidden>Salir</button></div>
+    <p id="connection" role="status">Archivo local · registro de prueba</p>
+  </div>
+</header>
+<main>
+  <p class="notice">Las cotas de ficha provienen de las láminas. Verifica la ubicación y el identificador de instancia en terreno antes de confirmar una pieza.</p>
+  <div class="layout">
+    <section class="panel" aria-label="Visor de montaje">
+      <div class="tools">
+        <button class="primary" id="mode">Ver solo estructura</button>
+        <button id="all" aria-pressed="false">Conjunto completo</button>
+        <button data-view="iso" aria-pressed="true">ISO</button><button data-view="top" aria-pressed="false">Planta</button>
+        <button data-view="front" aria-pressed="false">Elevación</button><button data-view="side" aria-pressed="false">Perfil</button>
+      </div>
+      <div id="viewport">
+        <canvas id="scene" aria-label="Maqueta 3D. Usa el listado para seleccionar piezas con el teclado."></canvas>
+        <div id="sceneLabel" class="scene-label">Equipos + ductería</div>
+        <div class="zoom"><button id="in" aria-label="Acercar">+</button><button id="out" aria-label="Alejar">−</button><button id="fit" aria-label="Encuadrar vista" title="Encuadrar vista">⛶</button></div>
+        <div class="scene-actions"><button id="near">Acercar colector</button><button id="find">Buscar pieza</button><button id="viewDrawing">Plano ISO</button></div>
+      </div>
+      <div class="legend">
+        <span style="--swatch:#a9b3bb">Ductería</span><span style="--swatch:#6599a9">Equipos</span>
+        <span style="--swatch:#8d9ec2">Estructura</span><span style="--swatch:#ed6769">Faltante</span>
+        <span style="--swatch:#e9c168">En montaje</span><span style="--swatch:#67caa1">Montado</span>
+        <div class="help">Arrastra para girar. Usa dos dedos o + / − para ampliar.</div>
+      </div>
+    </section>
+    <aside class="panel aside" aria-label="Ficha y avance">
+      <h2 id="controlTitle">Registro de terreno</h2>
+      <label>Buscar TAG, marca o plano<input id="query" type="search" placeholder="DU-21, 1251-FN-1339…" autocomplete="off"></label>
+      <div class="filters">
+        <label>Disciplina<select id="group"><option value="">Todas</option></select></label>
+        <label>Estado<select id="filter"><option value="">Todos</option><option value="missing">Solo faltantes</option><option value="unknown">Sin verificar</option><option value="working">En montaje</option><option value="done">Montado</option></select></label>
+      </div>
+      <label id="logisticsLabel" hidden>Gestión del faltante<select id="logisticsFilter"><option value="">Todas</option><option value="open">Por gestionar</option><option value="warehouse">Solicitado a bodega</option><option value="expeditor">En búsqueda con expedición</option><option value="located">Ubicado</option><option value="delivered">Entregado</option></select></label>
+      <div class="stats" id="stats"></div>
+      <p class="muted" id="weight" hidden></p>
+      <div class="row"><button id="csv">Exportar faltantes CSV</button><span class="muted" id="count"></span></div>
+      <div id="list" aria-label="Resultados"></div>
+      <section id="card" class="card" aria-label="Ficha de elemento" hidden></section>
+      <p id="recordLocation" class="muted">Registro piloto guardado en este navegador.</p>
+      <p id="feedback" role="status"></p>
+    </aside>
+  </div>
+  <details class="panel summary"><summary>Planos de referencia</summary>
+    <p class="muted">Láminas del paquete local. Abre el visor desde la carpeta extraída para consultar los PDF.</p>
+    <p class="muted">En la lámina 00370, el cajetín indica revisión 3 y el nombre del archivo indica 0.</p>
+    <div id="plans"></div>
+    <div class="reference-preview"><h3>Isométrica de referencia del proveedor</h3><a id="isoLink" target="_blank" rel="noopener"><img id="isoPreview" alt="Isométrica del filtro y ventilador en la lámina de disposición general"></a></div>
+  </details>
+</main>
+<dialog id="drawing" aria-label="Isométrica del plano de disposición general">
+  <div class="row"><h2>Isométrica de la lámina 00038</h2><form method="dialog"><button>Cerrar</button></form></div>
+  <img src="planos/isometrica-00038.jpg" alt="Isométrica del conjunto mecánico y estructura del colector">
+</dialog>
+<dialog id="login">
+  <form id="signIn">
+    <h2>Ingresar al control de montaje</h2>
+    <label class="field">Correo<input name="email" type="email" autocomplete="username" required></label>
+    <label class="field">Contraseña<input name="password" type="password" autocomplete="current-password" required></label>
+    <button class="primary">Ingresar</button><p id="loginError" role="status"></p>
+  </form>
+</dialog>
+<script src="publicacion.js"></script>
+<script>
+/* APP_SOURCE */
+</script>
+</body>
+</html>

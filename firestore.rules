@@ -1,0 +1,70 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function role() {
+      return get(/databases/$(database)/documents/members/$(request.auth.uid)).data.role;
+    }
+    function member() { return signedIn() && role() in ['terrain','office']; }
+    function text(value, maximum) { return value is string && value.size() <= maximum; }
+    function common(data) {
+      return data.revision is int && data.revision > 0 &&
+        text(data.eventId, 32) && data.eventId.matches('[A-Za-z0-9]+') &&
+        data.author == request.auth.token.email && data.updatedAt == request.time;
+    }
+    function fieldValid(data) {
+      return data.keys().hasOnly(['state','note','photo','revision','author','updatedAt','eventId']) &&
+        data.state in ['unknown','missing','working','done'] && text(data.note, 500) &&
+        text(data.photo, 180000) && (data.photo == '' || data.photo.matches('data:image/jpeg;base64,[A-Za-z0-9+/=]+')) && common(data);
+    }
+    function requestValid(data) {
+      return data.keys().hasOnly(['stage','contact','ticket','location','memo','revision','author','updatedAt','eventId']) &&
+        data.stage in ['open','warehouse','expeditor','located','delivered'] &&
+        text(data.contact, 110) && text(data.ticket, 80) && text(data.location, 160) && text(data.memo, 500) && common(data);
+    }
+    function hasFieldEvent(id, data) {
+      let path = /databases/$(database)/documents/field/$(id)/history/$(data.eventId);
+      let event = getAfter(path).data;
+      return !exists(path) && event.diff(data).affectedKeys().hasOnly(['photo']);
+    }
+    function hasRequestEvent(id, data) {
+      let path = /databases/$(database)/documents/requests/$(id)/history/$(data.eventId);
+      return !exists(path) && getAfter(path).data == data;
+    }
+    match /members/{uid} {
+      allow get: if signedIn() && request.auth.uid == uid;
+    }
+    match /field/{id} {
+      allow read: if member();
+      allow create: if signedIn() && role() == 'terrain' &&
+        fieldValid(request.resource.data) && request.resource.data.revision == 1 && hasFieldEvent(id,request.resource.data);
+      allow update: if signedIn() && role() == 'terrain' &&
+        fieldValid(request.resource.data) && request.resource.data.revision == resource.data.revision + 1 &&
+        hasFieldEvent(id,request.resource.data);
+      match /history/{eventId} {
+        allow read: if member();
+        allow create: if signedIn() && role() == 'terrain' &&
+          getAfter(/databases/$(database)/documents/field/$(id)).data.eventId == eventId &&
+          request.resource.data.diff(getAfter(/databases/$(database)/documents/field/$(id)).data).affectedKeys().hasOnly(['photo']) &&
+          !request.resource.data.keys().hasAny(['photo']);
+      }
+    }
+    match /requests/{id} {
+      function canManage() {
+        return signedIn() && role() == 'office' &&
+          get(/databases/$(database)/documents/field/$(id)).data.state == 'missing';
+      }
+      allow read: if member();
+      allow create: if canManage() && requestValid(request.resource.data) &&
+        request.resource.data.revision == 1 && hasRequestEvent(id,request.resource.data);
+      allow update: if canManage() && requestValid(request.resource.data) &&
+        request.resource.data.revision == resource.data.revision + 1 && hasRequestEvent(id,request.resource.data);
+      match /history/{eventId} {
+        allow read: if member();
+        allow create: if canManage() &&
+          getAfter(/databases/$(database)/documents/requests/$(id)).data.eventId == eventId &&
+          request.resource.data == getAfter(/databases/$(database)/documents/requests/$(id)).data;
+      }
+    }
+  }
+}
