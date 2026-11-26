@@ -54,6 +54,7 @@ export async function connect(config,handlers) {
   }
   return {
     login:(email,password)=>authSdk.signInWithEmailAndPassword(auth,email,password),
+    reset:email=>authSdk.sendPasswordResetEmail(auth,email),
     logout:()=>authSdk.signOut(auth),
     saveField:(id,values,expected)=>save('field',id,values,expected),
     saveRequest:(id,values,expected)=>save('requests',id,values,expected),

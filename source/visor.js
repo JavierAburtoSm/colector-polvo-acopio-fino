@@ -265,6 +265,7 @@ function renderCard() {
       <label class="field">Ubicación informada<input name="location" maxlength="160"></label>
       <label class="field">Seguimiento<textarea name="memo" maxlength="500"></textarea></label>
       <button class="primary">Guardar gestión</button>
+      <button type="button" id="copyRequest">Copiar solicitud</button>
     </form>`:''}
     <details><summary>Historial · ${rec.history.length}</summary><ol class="hist"></ol></details>`;
   const form=$('update');
@@ -320,6 +321,28 @@ function renderCard() {
   if(management){
     for(const k of ['stage','contact','ticket','location','memo']) management.elements[k].value=mgmt[k];
     management.addEventListener('input',()=>management.dataset.dirty='true');
+    $('copyRequest').addEventListener('click',async ()=>{
+      const m=management.elements;
+      const details=Object.entries(p.dims).map(([label,value])=>label+': '+value).join(' · ');
+      const text=[
+        'Solicitud de ubicación de pieza · Colector de Polvo Acopio Fino',
+        'Marca '+p.mark+' · Instancia '+p.id+' · '+p.name,
+        'Plano '+source.code+' · Rev. '+source.rev,details,
+        p.zone?'Ubicación esquemática: '+p.zone:'',
+        rec.note?'Observación de terreno: '+rec.note:'',
+        m.location.value?'Ubicación informada: '+m.location.value:'',
+        m.ticket.value?'Folio: '+m.ticket.value:'',
+        'Favor confirmar disponibilidad y ubicación para coordinar el montaje.'
+      ].filter(Boolean).join('\n');
+      try{
+        await navigator.clipboard.writeText(text);
+        showFeedback('Solicitud copiada · '+p.id);
+      } catch {
+        const copy=document.createElement('textarea');
+        copy.readOnly=true;copy.value=text;
+        management.append(copy);copy.select();
+      }
+    });
     management.addEventListener('submit',async e=>{
       e.preventDefault();
       const button=management.querySelector('button');button.disabled=true;
@@ -496,6 +519,14 @@ async function connectLive() {
     });
     $('signInButton').addEventListener('click',()=>$('login').showModal());
     $('logout').addEventListener('click',()=>bridge.logout());
+    $('resetPassword').addEventListener('click',async ()=>{
+      const email=$('signIn').elements.email;
+      if(!email.reportValidity()) return;
+      try{
+        await bridge.reset(email.value.trim());
+        $('loginError').textContent='Si el correo está habilitado, recibirás un enlace para definir tu contraseña.';
+      }catch{$('loginError').textContent='No se pudo iniciar el proceso. Intenta de nuevo más tarde.';}
+    });
     $('signIn').addEventListener('submit',async e=>{
       e.preventDefault();const form=e.currentTarget;
       const button=form.querySelector('button');button.disabled=true;
