@@ -1,2 +1,2 @@
 window.COLECTOR_PUBLICADO = true;
-window.COLECTOR_FIREBASE = null;
+window.COLECTOR_FIREBASE = {"projectId": "colector-acopio-fino-jasm", "appId": "1:319800259069:web:f4481cf4224c9c40da2994", "storageBucket": "colector-acopio-fino-jasm.firebasestorage.app", "apiKey": "AIzaSyA5ldPINxNoqNrWiC5rRUcRG1hsfpev_Xs", "authDomain": "colector-acopio-fino-jasm.firebaseapp.com", "messagingSenderId": "319800259069", "measurementId": "G-NGSFNJZ3QW", "projectNumber": "319800259069", "version": "2"};
