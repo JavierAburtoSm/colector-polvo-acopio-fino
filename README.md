@@ -15,7 +15,7 @@ Las posiciones e identificadores de instancia del modelo requieren cotejo en ter
 1. Crea un proyecto Firebase dedicado y una base Cloud Firestore en modo de producción. Habilita el proveedor de autenticación Correo electrónico y contraseña. Agrega `javieraburtosm.github.io` a los dominios autorizados de Firebase Authentication.
 2. Registra una app web en Firebase. Coloca su configuración pública de cliente en `docs/publicacion.js`, en la variable `window.COLECTOR_FIREBASE`. Los tokens de administración y las contraseñas se mantienen fuera del repositorio.
 3. Ejecuta `firebase deploy --only firestore --project ID_DEL_PROYECTO` desde esta carpeta para aplicar las reglas y los índices.
-4. Crea cada usuario en Firebase Authentication. En la colección `members`, crea un documento por usuario con su UID como identificador. Asigna el campo de texto `role` con el valor `terrain` para capataz u `office` para oficina. Elimina el documento para retirar el acceso.
+4. Crea cada usuario en Firebase Authentication. En la colección `members`, crea un documento por usuario con su UID como identificador. Asigna el campo de texto `role` con el valor `terrain` para capataz, `office` para oficina u `owner` para la cuenta del responsable que opera ambas vistas. Elimina el documento para retirar el acceso.
 5. Publica GitHub Pages desde la rama `main` y carpeta `/docs`. Verifica desde dos sesiones que una marca de terreno aparezca en oficina y que el guardado se confirme antes de usar la aplicación en faena.
 
 Las colecciones `field` y `requests` guardan estados separados para montaje y gestión. Cada escritura incorpora un evento inmutable en su subcolección `history`. Los usuarios se administran en Firebase y cada rol escribe solamente su parte del registro.

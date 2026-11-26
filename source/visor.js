@@ -238,8 +238,8 @@ function renderCard() {
   const source=PLANS.find(plan=>plan.id===p.plan);
   const rec=record(p);
   const mgmt=logistics(p);
-  const fieldEdit=workspace==='terrain'&&(!live||member?.role==='terrain');
-  const officeEdit=workspace==='office'&&stateOf(p)==='missing'&&(!live||member?.role==='office');
+  const fieldEdit=workspace==='terrain'&&(!live||['terrain','owner'].includes(member?.role));
+  const officeEdit=workspace==='office'&&stateOf(p)==='missing'&&(!live||['office','owner'].includes(member?.role));
   const doc=`<a href="planos/${encodeURIComponent(source.file)}" target="_blank" rel="noopener">${source.code} · Rev. ${source.rev}</a>`;
   card.innerHTML=`<h3>${p.id} · ${p.name}</h3>
     <p class="muted">${groups[p.group]} · ${p.solids.length ? p.zone+' (posición esquemática)' : 'Registro de inventario con posición por validar'}</p>
@@ -490,15 +490,15 @@ async function connectLive() {
     return;
   }
   try{
-    const {connect}=await import('./firestore-client.mjs');
+    const {connect}=await import('./firestore-client.mjs?v=2');
     bridge=await connect(window.COLECTOR_FIREBASE,{
       member: current=>{
         if(!current){signedOut('Ingresa para consultar y registrar el avance');return;}
         member=current;
         $('login').close();$('signInButton').hidden=true;$('logout').hidden=false;
-        $('office').hidden=current.role!=='office';
+        $('office').hidden=current.role==='terrain';
         $('terrain').hidden=current.role==='office';
-        setWorkspace(current.role);
+        setWorkspace(current.role==='terrain'?'terrain':'office');
         $('connection').textContent='Conectando con el registro compartido…';
       },
       data:(type,rows,online)=>{

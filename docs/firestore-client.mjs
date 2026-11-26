@@ -19,7 +19,7 @@ export async function connect(config,handlers) {
       const access=await getDoc(doc(db,'members',user.uid));
       if(request!==attempt) return;
       const role=access.data()?.role;
-      if(!['terrain','office'].includes(role)){
+      if(!['terrain','office','owner'].includes(role)){
         handlers.denied('Cuenta autenticada · acceso al proyecto pendiente');
         return;
       }

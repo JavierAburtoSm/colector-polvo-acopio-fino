@@ -174,7 +174,7 @@ header{align-items:center}
     <p id="loginError" role="status"></p>
   </form>
 </dialog>
-<script src="publicacion.js"></script>
+<script src="publicacion.js?v=2"></script>
 <script>
 const PLANS = [{"code": "4-03010-1251-M-DW-P1-00300", "id": "00300", "rev": "8", "name": "Trazado de ductos y listas de fabricación", "file": "4-03010-1251-M-DW-P1-00300_8-A1.pdf"}, {"code": "4-03010-1251-M-GA-P1-00038", "id": "00038", "rev": "5", "name": "Filtro, ventilador y ductos DB", "file": "4-03010-1251-M-GA-P1-00038_5-A1-1.pdf"}, {"code": "4-03010-1251-M-DW-P3-00446", "id": "00446", "rev": "3", "name": "Tornillo sin fin", "file": "4-03010-1251-M-DW-P3-00446_3-A1.PDF"}, {"code": "4-03010-1251-M-DW-P3-00369", "id": "00369", "rev": "0", "name": "Disposición general del soporte del filtro", "file": "4-03010-1251-M-DW-P3-00369_0-A1.PDF"}, {"code": "4-03010-1251-M-DW-P3-00370", "id": "00370", "rev": "3 (cajetín)", "name": "Detalle de pedestal", "file": "4-03010-1251-M-DW-P3-00370_0-A1.PDF"}, {"code": "4-03010-1251-M-DW-P3-00371", "id": "00371", "rev": "0", "name": "Viga de amarre 3-VG1", "file": "4-03010-1251-M-DW-P3-00371_0-A1.PDF"}, {"code": "4-03010-1251-M-DW-P3-00372", "id": "00372", "rev": "0", "name": "Viga de unión 3-CV", "file": "4-03010-1251-M-DW-P3-00372_0-A1.PDF"}, {"code": "4-03010-1251-M-DW-P3-00373", "id": "00373", "rev": "0", "name": "Viga de amarre 3-VG2", "file": "4-03010-1251-M-DW-P3-00373_0-A1.PDF"}, {"code": "4-03010-1251-M-DW-P3-00460", "id": "00460", "rev": "1", "name": "Detalle de estructura de tolva", "file": "4-03010-1251-M-DW-P3-00460_1-A1.PDF"}, {"code": "4-03010-1251-M-DW-P3-00462", "id": "00462", "rev": "0", "name": "Viga de amarre 3-VG3", "file": "4-03010-1251-M-DW-P3-00462_0-A1.PDF"}, {"code": "4-03010-1251-M-DW-P3-00343", "id": "00343", "rev": "1", "name": "Caja escala · marcos y canales", "file": "4-3010-1251-M-DW-P3-00343_1-A1.PDF"}, {"code": "4-03010-1251-M-DW-P3-00344", "id": "00344", "rev": "1", "name": "Caja escala · lámina 02", "file": "4-3010-1251-M-DW-P3-00344_1-A1.PDF"}, {"code": "4-03010-1251-M-DW-P3-00345", "id": "00345", "rev": "1", "name": "Caja escala · lámina 03", "file": "4-3010-1251-M-DW-P3-00345_1-A1.PDF"}, {"code": "4-03010-1251-M-DW-P3-00346", "id": "00346", "rev": "1", "name": "Caja escala · lámina 04", "file": "4-3010-1251-M-DW-P3-00346_1-A1.PDF"}];
 const DUCT_ROWS = "DU\n01 1458 1096 200 4 1 36.9\n02 1450 1090 3000 4 1 550.3\n08 900 1100 3361 4 1 485.5\n09 900 1100 3000 4 4 414.5\n13 900 1100 1737 4 1 240\n14 900 1100 3000 4 1 414.5\n18 900 1100 2387 4 1 329.8\n19 900 1100 1215 4 1 167.9\n20 900 1100 1781 4 1 246.1\n21 900 1100 3000 2 46 207.2\n32 900 1100 2852 4 2 394\n33 900 600 709 2 2 36.7\n34 900 600 216 2 2 11.2\n35 900 400 1427 2 2 64.1\n36 900 400 141 2 2 6.3\n37 1150 350 1000 2 2 51.8\n38 1030 350 1574 2 4 75\n39 930 350 1574 2 4 69.6\n40 800 350 1473 2 4 58.5\n41 710 350 1428 2 3 52.3\n42 710 350 1190 2 2 43.6\n43 570 350 1253 2 2 39.8\n44 570 300 1404 2 2 42.2\n45 500 300 1404 2 2 38.8\n46 500 200 1404 2 2 33.9\n47 500 100 1404 2 2 29.1\n48 900 1100 300 2 2 20.7\n49 900 1100 335 2 2 23.1\n50 900 1100 940 2 2 64.9\n51 900 1100 790 2 2 54.6\n52 900 400 1273 2 2 57.2\n53 900 400 206 2 2 9.2\n54 1000 750 1088 2 2 65.8\n55 1000 750 957 2 2 57.8\n56 1000 670 914 2 2 52.7\n57 950 670 914 2 2 51.1\n58 900 670 914 2 2 49.6\n59 900 620 914 2 2 48\n60 840 620 914 2 2 46.1\n61 840 570 914 2 2 44.5\n62 770 570 1638 2 2 75.8\n63 770 520 914 2 2 34.2\n64 690 520 862 2 2 61.7\n65 690 460 862 2 2 32.5\n66 650 440 1638 2 2 29.4\n67 650 380 914 2 2 32.5\n68 550 380 914 2 2 29.4\n69 550 320 914 2 2 27.5\n70 500 300 914 2 2 25.3\n71 500 200 914 2 2 22.1\n72 500 100 914 2 2 18.9\n73 900 1100 935 2 2 64.6\n74 1450 1090 150 2 2 13.2\n75 900 1100 350 2 2 24.2\n76 900 1100 1475 2 2 101.9\n77 900 400 1360 2 2 61.1\n78 1450 1090 1360 2 1 119.3\nRE\n01 1450 1090 900 2300 1823 4 1 334.4\n02 900 1100 900 600 505 2 2 72.9\n03 900 600 900 800 714 2 2 77.3\n04 900 400 1150 350 1050 2 2 98.6\n05 1150 350 1030 350 350 2 2 37.9\n06 1030 350 930 350 350 2 2 34.9\n07 930 350 800 350 350 2 2 32.4\n08 800 350 710 350 358 2 2 29.7\n09 710 350 570 350 350 2 2 26.8\n10 570 350 570 300 350 2 2 23.3\n11 570 300 500 300 350 2 2 22\n12 500 300 500 200 350 2 2 20.2\n13 500 200 500 100 350 2 2 17.7\n14 1000 750 1000 670 350 2 2 44.2\n15 1000 670 950 670 350 2 2 42.2\n16 950 670 900 670 350 2 2 40.9\n17 900 670 900 620 350 2 2 39.7\n18 900 620 840 620 350 2 2 38.4\n19 840 620 840 570 350 2 2 36.9\n20 840 570 770 570 350 2 2 35.6\n21 770 570 770 520 350 2 2 33.9\n22 770 520 690 520 350 2 2 32.6\n23 690 520 690 460 350 2 2 30.6\n24 690 460 650 440 350 2 2 29.1\n25 650 440 650 380 350 2 2 27.6\n26 650 380 550 380 350 2 2 26\n27 550 380 550 320 350 2 2 23.5\n28 550 320 500 300 350 2 2 0\n29 500 300 500 200 350 2 2 0\n30 500 200 500 100 350 2 2 0\n31 1458 1096 1450 1090 268 4 1 0\n32 900 400 1000 750 795 4 2 0\nCU\n01 1450 1090 1450 90 4 1 208.9\n02 1450 1090 1635 90 4 1 235.6\n03 900 1100 1106 90 4 1 125.5\n04 900 1100 1072 90 4 1 121.6\n05 900 600 783 90 2 2 66.6\n06 900 400 800 90 2 2 59\n07 1000 750 750 90 2 2 74.4\n08 710 350 525 90 2 2 31.6\n10 900 400 881 90 2 2 65\n11 1000 750 1000 90 2 2 99.3\nPE\n01 900 1100 300 4 2 43.3\n02 900 1100 678 4 2 97.9\n03 900 1100 244 4 4 35.2\n04 900 1100 707 2 2 51.1\n05 900 400 400 2 4 18.8\n07 900 400 761 2 2 35.7\n";
@@ -642,8 +642,8 @@ function renderCard() {
   const source=PLANS.find(plan=>plan.id===p.plan);
   const rec=record(p);
   const mgmt=logistics(p);
-  const fieldEdit=workspace==='terrain'&&(!live||member?.role==='terrain');
-  const officeEdit=workspace==='office'&&stateOf(p)==='missing'&&(!live||member?.role==='office');
+  const fieldEdit=workspace==='terrain'&&(!live||['terrain','owner'].includes(member?.role));
+  const officeEdit=workspace==='office'&&stateOf(p)==='missing'&&(!live||['office','owner'].includes(member?.role));
   const doc=`<a href="planos/${encodeURIComponent(source.file)}" target="_blank" rel="noopener">${source.code} · Rev. ${source.rev}</a>`;
   card.innerHTML=`<h3>${p.id} · ${p.name}</h3>
     <p class="muted">${groups[p.group]} · ${p.solids.length ? p.zone+' (posición esquemática)' : 'Registro de inventario con posición por validar'}</p>
@@ -894,15 +894,15 @@ async function connectLive() {
     return;
   }
   try{
-    const {connect}=await import('./firestore-client.mjs');
+    const {connect}=await import('./firestore-client.mjs?v=2');
     bridge=await connect(window.COLECTOR_FIREBASE,{
       member: current=>{
         if(!current){signedOut('Ingresa para consultar y registrar el avance');return;}
         member=current;
         $('login').close();$('signInButton').hidden=true;$('logout').hidden=false;
-        $('office').hidden=current.role!=='office';
+        $('office').hidden=current.role==='terrain';
         $('terrain').hidden=current.role==='office';
-        setWorkspace(current.role);
+        setWorkspace(current.role==='terrain'?'terrain':'office');
         $('connection').textContent='Conectando con el registro compartido…';
       },
       data:(type,rows,online)=>{

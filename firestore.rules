@@ -5,7 +5,9 @@ service cloud.firestore {
     function role() {
       return get(/databases/$(database)/documents/members/$(request.auth.uid)).data.role;
     }
-    function member() { return signedIn() && role() in ['terrain','office']; }
+    function member() { return signedIn() && role() in ['terrain','office','owner']; }
+    function terrain() { return signedIn() && role() in ['terrain','owner']; }
+    function office() { return signedIn() && role() in ['office','owner']; }
     function text(value, maximum) { return value is string && value.size() <= maximum; }
     function common(data) {
       return data.revision is int && data.revision > 0 &&
@@ -36,14 +38,14 @@ service cloud.firestore {
     }
     match /field/{id} {
       allow read: if member();
-      allow create: if signedIn() && role() == 'terrain' &&
+      allow create: if terrain() &&
         fieldValid(request.resource.data) && request.resource.data.revision == 1 && hasFieldEvent(id,request.resource.data);
-      allow update: if signedIn() && role() == 'terrain' &&
+      allow update: if terrain() &&
         fieldValid(request.resource.data) && request.resource.data.revision == resource.data.revision + 1 &&
         hasFieldEvent(id,request.resource.data);
       match /history/{eventId} {
         allow read: if member();
-        allow create: if signedIn() && role() == 'terrain' &&
+        allow create: if terrain() &&
           getAfter(/databases/$(database)/documents/field/$(id)).data.eventId == eventId &&
           request.resource.data.diff(getAfter(/databases/$(database)/documents/field/$(id)).data).affectedKeys().hasOnly(['photo']) &&
           !request.resource.data.keys().hasAny(['photo']);
@@ -51,7 +53,7 @@ service cloud.firestore {
     }
     match /requests/{id} {
       function canManage() {
-        return signedIn() && role() == 'office' &&
+        return office() &&
           get(/databases/$(database)/documents/field/$(id)).data.state == 'missing';
       }
       allow read: if member();
