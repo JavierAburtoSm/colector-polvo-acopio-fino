@@ -117,14 +117,14 @@ header{align-items:center}
   <div><p class="kicker">Acopio Fino · Seguimiento de montaje</p><h1>Colector de polvo</h1></div>
   <div>
     <div class="contexts"><button id="terrain" aria-pressed="true">Terreno</button><button id="office" aria-pressed="false">Oficina</button><button id="signInButton" hidden>Ingresar</button><button id="logout" hidden>Salir</button></div>
-    <p id="connection" role="status">Revisión · registros en este dispositivo</p>
+    <p id="connection" role="status">Conectando con el registro compartido…</p>
   </div>
 </header>
 <main>
-  <p class="notice">Maqueta de referencia según los planos 00300 Rev. 8 y 00038 Rev. 5. El ingreso por el túnel al cajón sigue en revisión. Consulta las cotas de fabricación en la ficha y el plano. Los códigos -GR identifican paños propuestos para control en terreno.</p>
+  <p class="notice">Maqueta de referencia según los planos 00300 Rev. 8 y 00038 Rev. 5. Confirma la pieza y su ubicación en terreno antes de guardar. El ingreso por el túnel al cajón sigue en revisión. <a href="historial/">Historial del visor anterior</a></p>
   <div class="layout">
     <section class="panel" aria-label="Visor de montaje">
-      <div id="markTools"><div class="mark-row" aria-label="Herramienta de terreno"><button data-tool="missing">Marcar como faltante</button><button data-tool="done">Marcar montada</button><button data-tool="inspect">Consultar</button></div><div id="markHint" role="status"></div></div><div class="tools">
+      <div id="markTools" hidden><div class="mark-row" aria-label="Herramienta de terreno"><button data-tool="missing">Marcar como faltante</button><button data-tool="working">En montaje</button><button data-tool="done">Marcar montada</button><button data-tool="inspect">Consultar</button></div><div id="markHint" role="status"></div></div><div class="tools">
         <button id="mode">Ver solo estructura</button>
         <button id="all" aria-pressed="false">Conjunto completo</button>
         <button data-view="navis" aria-pressed="true">Isométrico general</button><button data-view="iso" aria-pressed="false">Isométrico 00300</button>
@@ -179,7 +179,7 @@ header{align-items:center}
   </div>
   <details class="panel summary"><summary>Planos de referencia</summary>
     <p class="muted">Láminas del paquete local. Abre el visor desde la carpeta extraída para consultar los PDF.</p>
-    <p class="muted">En la lámina 00370, el cajetín indica revisión 3 y el nombre del archivo indica 0.</p>
+    <p class="muted">La lámina 00370 adjunta corresponde a la revisión 0. Los códigos -GR identifican paños propuestos para control en terreno.</p>
     <div id="plans"></div>
     <div class="reference-preview"><h3>Isométrica de referencia del proveedor</h3><a id="isoLink" target="_blank" rel="noopener"><img id="isoPreview" alt="Isométrica del filtro y ventilador en la lámina de disposición general"></a></div>
   </details>
@@ -200,8 +200,9 @@ header{align-items:center}
   </form>
 </dialog>
 
+<script src="publicacion.js?v=2"></script>
 <script>
-const PLANS = [{"code": "4-03010-1251-M-DW-P1-00300", "id": "00300", "rev": "8", "name": "Trazado de ductos y listas de fabricación", "file": "4-03010-1251-M-DW-P1-00300_8-A1.pdf"}, {"code": "4-03010-1251-M-GA-P1-00038", "id": "00038", "rev": "5", "name": "Filtro, ventilador y ductos DB", "file": "4-03010-1251-M-GA-P1-00038_5-A1-1.pdf"}, {"code": "4-03010-1251-M-DW-P3-00446", "id": "00446", "rev": "3", "name": "Tornillo sin fin", "file": "4-03010-1251-M-DW-P3-00446_3-A1.PDF"}, {"code": "4-03010-1251-M-DW-P3-00369", "id": "00369", "rev": "0", "name": "Disposición general del soporte del filtro", "file": "4-03010-1251-M-DW-P3-00369_0-A1.PDF"}, {"code": "4-03010-1251-M-DW-P3-00370", "id": "00370", "rev": "3 (cajetín)", "name": "Detalle de pedestal", "file": "4-03010-1251-M-DW-P3-00370_0-A1.PDF"}, {"code": "4-03010-1251-M-DW-P3-00371", "id": "00371", "rev": "0", "name": "Viga de amarre 3-VG1", "file": "4-03010-1251-M-DW-P3-00371_0-A1.PDF"}, {"code": "4-03010-1251-M-DW-P3-00372", "id": "00372", "rev": "0", "name": "Viga de unión 3-CV", "file": "4-03010-1251-M-DW-P3-00372_0-A1.PDF"}, {"code": "4-03010-1251-M-DW-P3-00373", "id": "00373", "rev": "0", "name": "Viga de amarre 3-VG2", "file": "4-03010-1251-M-DW-P3-00373_0-A1.PDF"}, {"code": "4-03010-1251-M-DW-P3-00460", "id": "00460", "rev": "1", "name": "Detalle de estructura de tolva", "file": "4-03010-1251-M-DW-P3-00460_1-A1.PDF"}, {"code": "4-03010-1251-M-DW-P3-00462", "id": "00462", "rev": "0", "name": "Viga de amarre 3-VG3", "file": "4-03010-1251-M-DW-P3-00462_0-A1.PDF"}, {"code": "4-03010-1251-M-DW-P3-00343", "id": "00343", "rev": "1", "name": "Caja escala · marcos y canales", "file": "4-3010-1251-M-DW-P3-00343_1-A1.PDF"}, {"code": "4-03010-1251-M-DW-P3-00344", "id": "00344", "rev": "1", "name": "Caja escala · lámina 02", "file": "4-3010-1251-M-DW-P3-00344_1-A1.PDF"}, {"code": "4-03010-1251-M-DW-P3-00345", "id": "00345", "rev": "1", "name": "Caja escala · lámina 03", "file": "4-3010-1251-M-DW-P3-00345_1-A1.PDF"}, {"code": "4-03010-1251-M-DW-P3-00346", "id": "00346", "rev": "1", "name": "Caja escala · lámina 04", "file": "4-3010-1251-M-DW-P3-00346_1-A1.PDF"}];
+const PLANS = [{"code": "4-03010-1251-M-DW-P1-00300", "id": "00300", "rev": "8", "name": "Trazado de ductos y listas de fabricación", "file": "4-03010-1251-M-DW-P1-00300_8-A1.pdf"}, {"code": "4-03010-1251-M-GA-P1-00038", "id": "00038", "rev": "5", "name": "Filtro, ventilador y ductos DB", "file": "4-03010-1251-M-GA-P1-00038_5-A1-1.pdf"}, {"code": "4-03010-1251-M-DW-P3-00446", "id": "00446", "rev": "3", "name": "Tornillo sin fin", "file": "4-03010-1251-M-DW-P3-00446_3-A1.PDF"}, {"code": "4-03010-1251-M-DW-P3-00369", "id": "00369", "rev": "0", "name": "Disposición general del soporte del filtro", "file": "4-03010-1251-M-DW-P3-00369_0-A1.PDF"}, {"code": "4-03010-1251-M-DW-P3-00370", "id": "00370", "rev": "0", "name": "Detalle de pedestal", "file": "4-03010-1251-M-DW-P3-00370_0-A1.PDF"}, {"code": "4-03010-1251-M-DW-P3-00371", "id": "00371", "rev": "0", "name": "Viga de amarre 3-VG1", "file": "4-03010-1251-M-DW-P3-00371_0-A1.PDF"}, {"code": "4-03010-1251-M-DW-P3-00372", "id": "00372", "rev": "0", "name": "Viga de unión 3-CV", "file": "4-03010-1251-M-DW-P3-00372_0-A1.PDF"}, {"code": "4-03010-1251-M-DW-P3-00373", "id": "00373", "rev": "0", "name": "Viga de amarre 3-VG2", "file": "4-03010-1251-M-DW-P3-00373_0-A1.PDF"}, {"code": "4-03010-1251-M-DW-P3-00460", "id": "00460", "rev": "1", "name": "Detalle de estructura de tolva", "file": "4-03010-1251-M-DW-P3-00460_1-A1.PDF"}, {"code": "4-03010-1251-M-DW-P3-00462", "id": "00462", "rev": "0", "name": "Viga de amarre 3-VG3", "file": "4-03010-1251-M-DW-P3-00462_0-A1.PDF"}, {"code": "4-03010-1251-M-DW-P3-00343", "id": "00343", "rev": "1", "name": "Caja escala · marcos y canales", "file": "4-3010-1251-M-DW-P3-00343_1-A1.PDF"}, {"code": "4-03010-1251-M-DW-P3-00344", "id": "00344", "rev": "1", "name": "Caja escala · lámina 02", "file": "4-3010-1251-M-DW-P3-00344_1-A1.PDF"}, {"code": "4-03010-1251-M-DW-P3-00345", "id": "00345", "rev": "1", "name": "Caja escala · lámina 03", "file": "4-3010-1251-M-DW-P3-00345_1-A1.PDF"}, {"code": "4-03010-1251-M-DW-P3-00346", "id": "00346", "rev": "1", "name": "Caja escala · lámina 04", "file": "4-3010-1251-M-DW-P3-00346_1-A1.PDF"}];
 const DUCT_ROWS = "DU\n01 1458 1096 200 4 1 36.9\n02 1450 1090 3000 4 1 550.3\n08 900 1100 3361 4 1 485.5\n09 900 1100 3000 4 4 414.5\n13 900 1100 1737 4 1 240\n14 900 1100 3000 4 1 414.5\n18 900 1100 2387 4 1 329.8\n19 900 1100 1215 4 1 167.9\n20 900 1100 1781 4 1 246.1\n21 900 1100 3000 2 46 207.2\n32 900 1100 2852 4 2 394\n33 900 600 709 2 2 36.7\n34 900 600 216 2 2 11.2\n35 900 400 1427 2 2 64.1\n36 900 400 141 2 2 6.3\n37 1150 350 1000 2 2 51.8\n38 1030 350 1574 2 4 75\n39 930 350 1574 2 4 69.6\n40 800 350 1473 2 4 58.5\n41 710 350 1428 2 3 52.3\n42 710 350 1190 2 2 43.6\n43 570 350 1253 2 2 39.8\n44 570 300 1404 2 2 42.2\n45 500 300 1404 2 2 38.8\n46 500 200 1404 2 2 33.9\n47 500 100 1404 2 2 29.1\n48 900 1100 300 2 2 20.7\n49 900 1100 335 2 2 23.1\n50 900 1100 940 2 2 64.9\n51 900 1100 790 2 2 54.6\n52 900 400 1273 2 2 57.2\n53 900 400 206 2 2 9.2\n54 1000 750 1088 2 2 65.8\n55 1000 750 957 2 2 57.8\n56 1000 670 914 2 2 52.7\n57 950 670 914 2 2 51.1\n58 900 670 914 2 2 49.6\n59 900 620 914 2 2 48\n60 840 620 914 2 2 46.1\n61 840 570 914 2 2 44.5\n62 770 570 1638 2 2 75.8\n63 770 520 914 2 2 34.2\n64 690 520 862 2 2 61.7\n65 690 460 862 2 2 32.5\n66 650 440 1638 2 2 29.4\n67 650 380 914 2 2 32.5\n68 550 380 914 2 2 29.4\n69 550 320 914 2 2 27.5\n70 500 300 914 2 2 25.3\n71 500 200 914 2 2 22.1\n72 500 100 914 2 2 18.9\n73 900 1100 935 2 2 64.6\n74 1450 1090 150 2 2 13.2\n75 900 1100 350 2 2 24.2\n76 900 1100 1475 2 2 101.9\n77 900 400 1360 2 2 61.1\n78 1450 1090 1360 2 1 119.3\nRE\n01 1450 1090 900 2300 1823 4 1 334.4\n02 900 1100 900 600 505 2 2 72.9\n03 900 600 900 800 714 2 2 77.3\n04 900 400 1150 350 1050 2 2 98.6\n05 1150 350 1030 350 350 2 2 37.9\n06 1030 350 930 350 350 2 2 34.9\n07 930 350 800 350 350 2 2 32.4\n08 800 350 710 350 358 2 2 29.7\n09 710 350 570 350 350 2 2 26.8\n10 570 350 570 300 350 2 2 23.3\n11 570 300 500 300 350 2 2 22\n12 500 300 500 200 350 2 2 20.2\n13 500 200 500 100 350 2 2 17.7\n14 1000 750 1000 670 350 2 2 44.2\n15 1000 670 950 670 350 2 2 42.2\n16 950 670 900 670 350 2 2 40.9\n17 900 670 900 620 350 2 2 39.7\n18 900 620 840 620 350 2 2 38.4\n19 840 620 840 570 350 2 2 36.9\n20 840 570 770 570 350 2 2 35.6\n21 770 570 770 520 350 2 2 33.9\n22 770 520 690 520 350 2 2 32.6\n23 690 520 690 460 350 2 2 30.6\n24 690 460 650 440 350 2 2 29.1\n25 650 440 650 380 350 2 2 27.6\n26 650 380 550 380 350 2 2 26\n27 550 380 550 320 350 2 2 23.5\n28 550 320 500 300 350 2 2 0\n29 500 300 500 200 350 2 2 0\n30 500 200 500 100 350 2 2 0\n31 1458 1096 1450 1090 268 4 1 0\n32 900 400 1000 750 795 4 2 0\nCU\n01 1450 1090 1450 90 4 1 208.9\n02 1450 1090 1635 90 4 1 235.6\n03 900 1100 1106 90 4 1 125.5\n04 900 1100 1072 90 4 1 121.6\n05 900 600 783 90 2 2 66.6\n06 900 400 800 90 2 2 59\n07 1000 750 750 90 2 2 74.4\n08 710 350 525 90 2 2 31.6\n10 900 400 881 90 2 2 65\n11 1000 750 1000 90 2 2 99.3\nPE\n01 900 1100 300 4 2 43.3\n02 900 1100 678 4 2 97.9\n03 900 1100 244 4 4 35.2\n04 900 1100 707 2 2 51.1\n05 900 400 400 2 4 18.8\n07 900 400 761 2 2 35.7\n";
 const groups = ['Ductería', 'Equipos', 'Soporte del filtro', 'Accesos'];
 const names = {DU:'Ducto recto', RE:'Reducción', CU:'Curva rectangular', PE:'Pieza especial'};
@@ -577,12 +578,19 @@ for (const item of pieces.filter(piece=>piece.plan!=='00300')) {
 }
 const byId = new Map(pieces.map(item=>[item.id,item]));
 const storeKey='colector-revision-accesos-v1';
-const live=false;
-let workspace='terrain', bridge=null, member=null, liveRequests={}, pending=0;
+const live=location.protocol!=='file:';
+// Reuse only the one-to-one marks confirmed in both catalogs. Repeated or
+// newly introduced instances cannot inherit another component's field record.
+const legacyKeys=new Set([
+  'DU-01','DU-08','DU-13','DU-18','DU-19','DU-20','DU-78','RE-01','RE-31',
+  'CU-01','CU-02','CU-03','CU-04','1251-FL-1339','1251-FN-1339','1251-SC-1339','DB-01','DB-02','DB-03'
+]);
+const recordKey=item=>live&&!legacyKeys.has(item.id)?'revision-3d/'+item.id:item.id;
+let workspace='terrain', bridge=null, member=null, liveRequests={}, pending=0, registryOnline=false;
 let records={};
 if(!live) try {records=JSON.parse(localStorage.getItem(storeKey))||{};} catch {}
-const record = item => records[item.id] || {state:'unknown',note:'',author:'',photo:'',history:[]};
-const logistics=item=> (live ? liveRequests[item.id] : record(item).logistics)||{stage:'open',contact:'',ticket:'',location:'',memo:''};
+const record = item => records[recordKey(item)] || {state:'unknown',note:'',author:'',photo:'',history:[]};
+const logistics=item=> (live ? liveRequests[recordKey(item)] : record(item).logistics)||{stage:'open',contact:'',ticket:'',location:'',memo:''};
 const stateOf = item => record(item).state;
 let mode='mechanical', previousMode='mechanical', selected=null, showMountColors=false;
 const groupActive = item => mode==='all' || (mode==='mechanical' ? item.group<2 : item.group>=2);
@@ -775,8 +783,15 @@ function renderList() {
   $('list').append(frag);
 }
 function render() {renderStats();renderList();draw();}
+function canMark() {
+  return workspace==='terrain'&&(!live||(registryOnline&&['terrain','owner'].includes(member?.role)));
+}
+function refreshMarkTools() {
+  $('markTools').hidden=!canMark();
+  if(!canMark()) setTool('inspect');
+}
 function setWorkspace(next) {
-  workspace=next; $('markTools').hidden=next!=='terrain'; setTool('inspect');
+  workspace=next; setTool('inspect');refreshMarkTools();
   $('terrain').setAttribute('aria-pressed',next==='terrain');
   $('office').setAttribute('aria-pressed',next==='office');
   $('controlTitle').textContent=next==='office'?'Gestión de faltantes':'Registro de terreno';
@@ -784,7 +799,7 @@ function setWorkspace(next) {
   $('logisticsFilter').value='';
   $('group').value='';
   $('filter').value=next==='office'?'missing':'';
-  selected=null;renderCard();setMode(next==='office'?'all':'mechanical');
+  selected=null;renderCard();setMode('all');
 }
 const cloudHistory=new Map();
 function select(p,focus=false) {
@@ -811,7 +826,12 @@ function drawHistory(p) {
   }
 }
 async function loadHistory(p) {
-  try {cloudHistory.set(p.id,await bridge.history(p.id));drawHistory(p);}
+  const reader=member;
+  try {
+    const events=await bridge.history(recordKey(p));
+    if(member!==reader) return;
+    cloudHistory.set(p.id,events);drawHistory(p);
+  }
   catch {if(selected===p) showFeedback('Historial en línea temporalmente no disponible.');}
 }
 async function photoData(file) {
@@ -835,8 +855,8 @@ function renderCard() {
   const source=PLANS.find(plan=>plan.id===p.plan);
   const rec=record(p);
   const mgmt=logistics(p);
-  const fieldEdit=workspace==='terrain'&&(!live||['terrain','owner'].includes(member?.role));
-  const officeEdit=workspace==='office'&&stateOf(p)==='missing'&&(!live||['office','owner'].includes(member?.role));
+  const fieldEdit=canMark();
+  const officeEdit=workspace==='office'&&stateOf(p)==='missing'&&(!live||(registryOnline&&['office','owner'].includes(member?.role)));
   const doc=`<a href="planos/${encodeURIComponent(source.file)}" target="_blank" rel="noopener">${source.code} · Rev. ${source.rev}</a>`;
   card.innerHTML=`<h3>${p.mark} · ${p.name}</h3>
     <p class="muted">${groups[p.group]} · ${p.solids.length ? p.zone+instanceLabel(p)+' (posición esquemática)' : 'Registro de inventario con posición por validar'}</p>
@@ -890,18 +910,23 @@ function renderCard() {
   form?.addEventListener('submit',async e=>{
     e.preventDefault();
     if(form.dataset.saving) return;
+    if(!canMark()){showFeedback('Registro sin guardar. Espera que vuelva la sincronización.');return;}
     form.dataset.saving='true';
     const controls=[...form.querySelectorAll('button')];controls.forEach(b=>b.disabled=true);
-    const author=live?member.email:form.elements.author.value.trim(), note=form.elements.note.value.trim(), state=form.elements.state.value;
+    const writer=member;
+    const author=live?writer.email:form.elements.author.value.trim(), note=form.elements.note.value.trim(), state=form.elements.state.value;
     try{
       const photo=(await photoData(form.elements.photo.files[0]))??(form.dataset.remove?'':rec.photo);
       const at=new Date().toISOString();
       const next={...rec,state,author,note,photo,history:[...rec.history,{state,author,note,at}].slice(-50)};
       if(live){
+        if(member!==writer||!registryOnline) throw new Error('Espera la sincronización e intenta de nuevo.');
+        const key=recordKey(p);
         pending++;showFeedback('Enviando registro · '+p.id);
-        try{next.revision=await bridge.saveField(p.id,{state,note,photo},rec.revision||0);}
+        try{next.revision=await bridge.saveField(key,{state,note,photo},rec.revision||0);}
         finally{pending--;}
-        records={...records,[p.id]:next};
+        if(member!==writer) return;
+        if((records[key]?.revision||0)<=next.revision) records={...records,[key]:next};
       }else{
         const changed={...records,[p.id]:next};
         localStorage.setItem(storeKey,JSON.stringify(changed));records=changed;
@@ -947,9 +972,12 @@ function renderCard() {
       try{
         if(live) {
           pending++;showFeedback('Enviando gestión · '+p.id);
-          try{values.revision=await bridge.saveRequest(p.id,values,mgmt.revision||0);}
+          const writer=member, key=recordKey(p);
+          if(!writer||!registryOnline){pending--;throw new Error('Espera que vuelva la sincronización.');}
+          try{values.revision=await bridge.saveRequest(key,values,mgmt.revision||0);}
           finally{pending--;}
-          liveRequests={...liveRequests,[p.id]:values};
+          if(member!==writer) return;
+          if((liveRequests[key]?.revision||0)<=values.revision) liveRequests={...liveRequests,[key]:values};
         } else {
           const changed={...records,[p.id]:{...record(p),logistics:values}};
           localStorage.setItem(storeKey,JSON.stringify(changed));records=changed;
@@ -1123,12 +1151,13 @@ $('office').addEventListener('click',()=>setWorkspace('office'));
 $('mode').addEventListener('click',()=>setMode(previousMode==='structure'?'mechanical':'structure'));
 $('all').addEventListener('click',()=>setMode(mode==='all'?previousMode:'all'));
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>changeView(b.dataset.view)));
-$('mountColors').addEventListener('click',()=>{
-  showMountColors=!showMountColors;
+function setMountColors(enabled) {
+  showMountColors=enabled;
   $('mountColors').setAttribute('aria-pressed',showMountColors);
   document.querySelectorAll('[data-mount-color]').forEach(label=>{label.hidden=!showMountColors;});
   draw();
-});
+}
+$('mountColors').addEventListener('click',()=>setMountColors(!showMountColors));
 for (const action of ['in','out','fit']) $(action).addEventListener('click',()=>runNavigation(action));
 $('near').addEventListener('click',()=>{
   if(workspace==='terrain') {$('filter').value='';$('group').value='';}
@@ -1169,7 +1198,7 @@ async function connectLive() {
   $('recordLocation').textContent='Los registros de terreno y oficina se guardan en el servidor.';
   $('connection').textContent='Iniciando conexión…';
   function signedOut(message) {
-    member=null;records={};liveRequests={};cloudHistory.clear();
+    member=null;registryOnline=false;records={};liveRequests={};cloudHistory.clear();
     $('logout').hidden=true;$('signInButton').hidden=false;$('office').hidden=true;
     setWorkspace('terrain');$('connection').textContent=message;
   }
@@ -1182,7 +1211,9 @@ async function connectLive() {
     bridge=await connect(window.COLECTOR_FIREBASE,{
       member: current=>{
         if(!current){signedOut('Ingresa para consultar y registrar el avance');return;}
+        registryOnline=false;
         member=current;
+        setMountColors(true);
         $('login').close();$('signInButton').hidden=true;$('logout').hidden=false;
         $('office').hidden=current.role==='terrain';
         $('terrain').hidden=current.role==='office';
@@ -1191,11 +1222,14 @@ async function connectLive() {
       },
       data:(type,rows,online)=>{
         if(!member) return;
+        const wasOnline=registryOnline;
+        registryOnline=online;
+        refreshMarkTools();
         const previous=selected?record(selected):null, previousLogistics=selected?logistics(selected):null;
         if(type==='field') records=rows;else liveRequests=rows;
         $('connection').textContent=(online?'Sincronizado en vivo':'Conexión interrumpida · datos en caché')+' · '+member.email;
         if(selected&&!pending&&!$('card').querySelector('form[data-dirty]')&&
-          (previous?.revision!==record(selected).revision||previousLogistics?.revision!==logistics(selected).revision)){
+          (wasOnline!==online||previous?.revision!==record(selected).revision||previousLogistics?.revision!==logistics(selected).revision)){
           renderCard();loadHistory(selected);
         }
         render();
@@ -1236,9 +1270,9 @@ function setTool(next){
 }
 function pick(item,focus=false){
   select(item,focus);
-  if(workspace!=='terrain'||tool==='inspect') return;
-  if(stateOf(item)===tool){$('markHint').textContent=item.id+' · Ya figura como '+statusNames[tool].toLowerCase();return;}
   const form=$('update');
+  if(!form||!canMark()||tool==='inspect') return;
+  if(stateOf(item)===tool){$('markHint').textContent=item.id+' · Ya figura como '+statusNames[tool].toLowerCase();return;}
   form.elements.state.value=tool;
   form.requestSubmit();
 }
@@ -1249,6 +1283,7 @@ $('isolate').onclick=()=>{
   $('isolate').textContent=isolated?'Volver al conjunto':'Aislar pieza';draw();
 };
 setTool('inspect');
+refreshMarkTools();
 new ResizeObserver(resize).observe(canvas);
 setMode('all');
 if(live) connectLive();

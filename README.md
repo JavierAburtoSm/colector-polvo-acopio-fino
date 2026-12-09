@@ -4,11 +4,13 @@ Visor de montaje para terreno y seguimiento de faltantes desde oficina. GitHub P
 
 ## Uso
 
+- **Enlace de terreno**. Abre [el visor publicado](https://javieraburtosm.github.io/colector-polvo-acopio-fino/) e ingresa con un correo autorizado. Espera **Sincronizado en vivo**.
 - **Terreno**. Busca el TAG o marca, abre su ficha y pulsa **Marcar montado** o **Marcar faltante**. El registro incluye usuario y fecha. Puedes guardar una observación y una foto.
 - **Oficina**. Los faltantes confirmados aparecen en la bandeja de gestión. Registra si la pieza se pidió a bodega, quedó en búsqueda con expedición, se ubicó o se entregó. Puedes agregar contacto, folio y ubicación, y exportar los resultados a Excel mediante CSV.
-- Usa **Ver solo estructura**, **Ver equipos + ductería** o **Conjunto completo** para cambiar la vista. Consulta las cotas y la revisión del plano en la ficha.
+- Usa **En montaje** para iniciar el seguimiento de una pieza y **Colores de montaje** para alternar la visualización. Confirma que el visor muestre **Confirmado por el servidor** después de guardar.
+- El enlace **Historial del visor anterior** permite consultar las instancias del catálogo anterior. Las marcas únicas cotejadas en ambos catálogos comparten historial. Las instancias repetidas o nuevas usan claves separadas para evitar trasladar un estado a otra pieza.
 
-Las posiciones e identificadores de instancia del modelo requieren cotejo en terreno. Las láminas fuente se consultan desde el visor. Al perder la conexión, el visitante conserva los datos ya cargados y debe volver a guardar los cambios pendientes cuando recupere señal.
+Las posiciones e identificadores de instancia del modelo requieren cotejo en terreno. Las láminas fuente se consultan desde el visor. Al perder la conexión, el visitante conserva los datos ya cargados y debe volver a guardar los cambios pendientes cuando recupere señal. Las anotaciones del HTML de prueba quedan en el equipo que las registró.
 
 ## Administración
 
