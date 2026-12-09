@@ -121,13 +121,14 @@ header{align-items:center}
   </div>
 </header>
 <main>
-  <p class="notice">Trazado de ductos según lámina 00300 Rev. 8. Las cotas de fabricación están en la ficha y el PDF. Los códigos -GR identifican paños propuestos para control en terreno.</p>
+  <p class="notice">Maqueta de referencia según los planos 00300 Rev. 8 y 00038 Rev. 5. El ingreso por el túnel al cajón sigue en revisión. Consulta las cotas de fabricación en la ficha y el plano. Los códigos -GR identifican paños propuestos para control en terreno.</p>
   <div class="layout">
     <section class="panel" aria-label="Visor de montaje">
       <div id="markTools"><div class="mark-row" aria-label="Herramienta de terreno"><button data-tool="missing">Marcar como faltante</button><button data-tool="done">Marcar montada</button><button data-tool="inspect">Consultar</button></div><div id="markHint" role="status"></div></div><div class="tools">
         <button id="mode">Ver solo estructura</button>
         <button id="all" aria-pressed="false">Conjunto completo</button>
-        <button data-view="iso" aria-pressed="true">Isométrico del plano</button><button data-view="top" aria-pressed="false">Planta</button>
+        <button data-view="navis" aria-pressed="true">Isométrico general</button><button data-view="iso" aria-pressed="false">Isométrico 00300</button>
+        <button data-view="top" aria-pressed="false">Planta</button>
         <button data-view="front" aria-pressed="false">Elevación</button><button data-view="side" aria-pressed="false">Perfil</button>
       </div>
       <div id="viewport">
@@ -152,10 +153,10 @@ header{align-items:center}
         </div>
         <p class="muted">Alt + arrastrar reduce la velocidad de giro. En la maqueta, las flechas giran en pasos de 1° y Mayús + flechas desplazan.</p>
       </details>
-      <div class="piecebar"><strong>Vista de pieza</strong><button id="isolate" disabled>Aislar pieza</button></div><div class="legend">
+      <div class="piecebar"><button id="mountColors" aria-pressed="false">Colores de montaje</button><button id="isolate" disabled>Aislar pieza</button></div><div class="legend">
         <span style="--swatch:#a9b3bb">Ductería</span><span style="--swatch:#6599a9">Equipos</span>
-        <span style="--swatch:#8d9ec2">Estructura</span><span style="--swatch:#ed6769">Faltante</span>
-        <span style="--swatch:#e9c168">En montaje</span><span style="--swatch:#67caa1">Montado</span>
+        <span style="--swatch:#8d9ec2">Estructura</span><span style="--swatch:#ed6769" data-mount-color hidden>Faltante</span>
+        <span style="--swatch:#e9c168" data-mount-color hidden>En montaje</span><span style="--swatch:#67caa1" data-mount-color hidden>Montado</span>
         <div class="help" id="navHelp">Arrastra para girar. Mayús + arrastrar desplaza. Usa Ctrl + rueda o los botones + / − para acercar. Con dos dedos puedes desplazar y ampliar.</div>
       </div>
     </section>
@@ -242,8 +243,7 @@ const sub = (a,b) => a.map((v,i) => v-b[i]);
 const mul = (a,n) => a.map(v => v*n);
 const cross = (a,b) => [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
 const norm = a => mul(a,1/Math.hypot(...a));
-function prism(item, a, b, aw, ah, bw=aw, bh=ah) {
-  const axis = norm(sub(b,a));
+function prism(item, a, b, aw, ah, bw=aw, bh=ah, axis=norm(sub(b,a))) {
   const ref = Math.abs(axis[2]) > .97 ? [0,1,0] : [0,0,1];
   const side = norm(cross(ref,axis));
   const up = cross(axis,side);
@@ -334,7 +334,15 @@ function ductBend(mark, start, incoming, outgoing, zone) {
 // Lámina 00300, revisión 8. El trazado y las uniones siguen el isométrico de montaje.
 const connection = 'Conexión al ventilador';
 const trunk = 'Troncal exterior';
-let ductPoint = ductRun(['DU-01','RE-31'],[-6.12,-2.8,2.75],up,connection);
+const ductInlet = [-6.12,-2.8,2.75];
+// Keep the axial DB-03 intake separate from the rectangular riser (00038 A-A).
+const dbWidth = 1.428, dbHeight = 1.94;
+const dbCenterY = -2.27, dbDropX = 6.05;
+const dbAxialFaceY = dbCenterY-dbWidth/2;
+const collectorOutlet = [6.12,dbAxialFaceY-table['DU-01'].a/2,2.75];
+const fanY = y => y+(collectorOutlet[1]-ductInlet[1]);
+const fanAxialInlet = [collectorOutlet[0],fanY(-2.25),1.48];
+let ductPoint = ductRun(['DU-01','RE-31'],ductInlet,up,connection);
 ductPoint = ductBend('CU-02',ductPoint,up,west,connection);
 ductPoint = ductBend('CU-01',ductPoint,west,north,connection);
 ductPoint = ductRun([...repeat('DU-02',5),'DU-78','RE-01'],ductPoint,north,trunk);
@@ -402,19 +410,22 @@ equipment('1251-FL-1339','Filtro de cartuchos','00038',{'Largo en planta':'9375 
   }
 });
 equipment('1251-FN-1339','Ventilador BCS-542 con conjunto motriz','00038',{'Potencia del motor':'250 HP','Velocidad de giro':'1450 rpm','Largo en planta del conjunto':'5898 mm'},10000,p=>{
-  box(p,6.12,-4.99,.26,2.47,5.898,.52);
-  cylinder(p,[6.12,-2.25,1.48],[6.12,-3.36,1.48],1.2);
-  box(p,6.12,-2.8,2.38,1.63,1.12,1.03);
-  cylinder(p,[6.12,-3.5,1.44],[6.12,-4.75,1.44],.12,12);
-  cylinder(p,[6.12,-4.75,1.44],[6.12,-6.35,1.44],.56);
+  box(p,6.12,fanY(-4.99),.26,2.47,5.898,.52);
+  cylinder(p,fanAxialInlet,[6.12,fanY(-3.36),1.48],1.2);
+  // The outlet and DU-01 share the mating face. The housing remains schematic.
+  const [x,y] = collectorOutlet;
+  const {a,b} = table['DU-01'];
+  prism(p,[x,y,1.865],collectorOutlet,1.63,1.12,b,a);
+  cylinder(p,[6.12,fanY(-3.5),1.44],[6.12,fanY(-4.75),1.44],.12,12);
+  cylinder(p,[6.12,fanY(-4.75),1.44],[6.12,fanY(-6.35),1.44],.56);
   for(let i=0;i<11;i++){
-    const y=-4.8-i*.14;
+    const y=fanY(-4.8-i*.14);
     cylinder(p,[6.12,y,1.44],[6.12,y-.025,1.44],.586,16);
     detail(p,'#548696');
   }
-  cylinder(p,[6.12,-6.32,1.44],[6.12,-6.41,1.44],.53);detail(p,'#31535e');
-  box(p,6.41,-5.28,1.99,.45,.54,.23);detail(p,'#6e929e');
-  box(p,6.12,-5.55,.72,1.63,2,.45);
+  cylinder(p,[6.12,fanY(-6.32),1.44],[6.12,fanY(-6.41),1.44],.53);detail(p,'#31535e');
+  box(p,6.41,fanY(-5.28),1.99,.45,.54,.23);detail(p,'#6e929e');
+  box(p,6.12,fanY(-5.55),.72,1.63,2,.45);
 });
 equipment('1251-SC-1339','Tornillo transportador con motor y reductor','00446',{
   'Cota de largo en planta':'9316 mm','Largo del cuerpo en perfil':'9000 mm','Altura vista frontal':'676 mm',
@@ -424,12 +435,18 @@ equipment('1251-SC-1339','Tornillo transportador con motor y reductor','00446',{
   cylinder(p,[-4.65,0,2.48],[-5.28,0,2.48],.185,14);
 });
 equipment('DB-01','Transición de conexión al ventilador','00038',{'Largo en planta':'3920 mm'},null,
-  p=>prism(p,[-1.9,-2.27,6.72],[2.02,-2.27,6.2],1.428,.64,1.428,1.94),0);
+  p=>prism(p,[-1.9,dbCenterY,6.72],[2.02,dbCenterY,6.2],dbWidth,.64,dbWidth,dbHeight,[1,0,0]),0);
 equipment('DB-02','Tramo de conexión al ventilador','00038',{'Largo en planta':'2804 mm'},null,
-  p=>box(p,3.422,-2.27,6.2,2.804,1.428,1.94),0);
+  p=>box(p,3.422,dbCenterY,6.2,2.804,dbWidth,dbHeight),0);
 equipment('DB-03','Curva y bajada de conexión al ventilador','00038',{'Cota en planta':'2135 mm','Cota vertical en corte A–A':'7217 mm'},null,p=>{
-  sweptDuct(p,[4.824,-2.27,6.2],[6.05,-2.27,6.2],[6.05,-2.27,4.83],1.428,1.94,[0,1,0]);
-  prism(p,[6.05,-2.27,4.83],[6.05,-2.27,2.20],1.428,1.94);
+  const elbowStart = [4.824,dbCenterY,6.2];
+  const elbowRadius = dbDropX-elbowStart[0];
+  const elbowExit = [dbDropX,dbCenterY,elbowStart[2]-elbowRadius];
+  const [inletX,,inletZ] = fanAxialInlet;
+  const collarRadius = dbHeight/2-Math.abs(inletX-dbDropX);
+  sweptDuct(p,elbowStart,[dbDropX,dbCenterY,elbowStart[2]],elbowExit,dbWidth,dbHeight,[0,1,0],elbowRadius);
+  prism(p,elbowExit,[dbDropX,dbCenterY,inletZ-collarRadius],dbHeight,dbWidth);
+  cylinder(p,[inletX,dbAxialFaceY,inletZ],fanAxialInlet,collarRadius);
 },0);
 const xs=[-4.5325,-2.266,0,2.266,4.5325], ys=[-1.449,1.449];
 const shapeGroup = (mark,name,group,plan,dims,locations,qty=locations.length) => add(mark,name,group,plan,dims,qty)
@@ -547,11 +564,15 @@ const statusNames = {unknown:'Sin verificar',missing:'Faltante',working:'En mont
 const statusColors = {missing:'#ed6769',working:'#e9c168',done:'#67caa1'};
 const disciplineColors = ['#a9b3bb','#6599a9','#8498aa','#92a6b6'];
 const logisticsNames={open:'Por gestionar',warehouse:'Solicitado a bodega',expeditor:'En búsqueda con expedición',located:'Ubicado',delivered:'Entregado'};
-// Orientación del conjunto respecto de la llegada de ductos en la lámina 00300.
+// The 00300 shows the manifold on the near side of the filter. The 00038
+// places DB and the fan motor on the opposite side. Rotate the local assembly
+// around Z and register its outlet to DU-01 without changing face winding.
 for (const item of pieces.filter(piece=>piece.plan!=='00300')) {
   for (const solid of item.solids) {
-    for (const point of solid.points) point[0]*=-1;
-    for (const face of solid.faces) face.reverse();
+    solid.points = solid.points.map(point => {
+      const [x,y,z] = sub(point,collectorOutlet);
+      return plus(ductInlet,[-x,-y,z]);
+    });
   }
 }
 const byId = new Map(pieces.map(item=>[item.id,item]));
@@ -563,11 +584,12 @@ if(!live) try {records=JSON.parse(localStorage.getItem(storeKey))||{};} catch {}
 const record = item => records[item.id] || {state:'unknown',note:'',author:'',photo:'',history:[]};
 const logistics=item=> (live ? liveRequests[item.id] : record(item).logistics)||{stage:'open',contact:'',ticket:'',location:'',memo:''};
 const stateOf = item => record(item).state;
-let mode='mechanical', previousMode='mechanical', selected=null;
+let mode='mechanical', previousMode='mechanical', selected=null, showMountColors=false;
 const groupActive = item => mode==='all' || (mode==='mechanical' ? item.group<2 : item.group>=2);
 const canvas=$('scene'), ctx=canvas.getContext('2d');
-const directions={iso:[-Math.PI/4,Math.atan(1/Math.sqrt(2))],top:[0,Math.PI/2],front:[0,0],side:[Math.PI/2,0]};
-let view='iso', yaw=directions.iso[0], pitch=directions.iso[1], zoom=1, center=null, baseScale=null;
+const isoPitch = Math.atan(1/Math.sqrt(2));
+const directions={navis:[3*Math.PI/4,isoPitch],iso:[-Math.PI/4,isoPitch],top:[0,Math.PI/2],front:[0,0],side:[Math.PI/2,0]};
+let view='navis', [yaw,pitch]=directions[view], zoom=1, center=null, baseScale=null;
 let screenFaces=[], dragStart, dragMode, moved=false, navigationMode='orbit', drawFrame=0;
 const pointers=new Map();
 let width=0,height=0;
@@ -670,7 +692,8 @@ function draw() {
   screenFaces.sort((a,b)=>a.depth-b.depth);
   for(const f of screenFaces) {
     const active=f.item===selected;
-    const color=statusColors[stateOf(f.item)]||(active?'#83fbf0':f.shade||disciplineColors[f.item.group]);
+    const mountColor=showMountColors?statusColors[stateOf(f.item)]:null;
+    const color=active?'#83fbf0':mountColor||f.shade||disciplineColors[f.item.group];
     path(f.points);
     ctx.fillStyle=faceColor(color,f.light);ctx.fill();
     if(!f.smooth || active){
@@ -1100,6 +1123,12 @@ $('office').addEventListener('click',()=>setWorkspace('office'));
 $('mode').addEventListener('click',()=>setMode(previousMode==='structure'?'mechanical':'structure'));
 $('all').addEventListener('click',()=>setMode(mode==='all'?previousMode:'all'));
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>changeView(b.dataset.view)));
+$('mountColors').addEventListener('click',()=>{
+  showMountColors=!showMountColors;
+  $('mountColors').setAttribute('aria-pressed',showMountColors);
+  document.querySelectorAll('[data-mount-color]').forEach(label=>{label.hidden=!showMountColors;});
+  draw();
+});
 for (const action of ['in','out','fit']) $(action).addEventListener('click',()=>runNavigation(action));
 $('near').addEventListener('click',()=>{
   if(workspace==='terrain') {$('filter').value='';$('group').value='';}
