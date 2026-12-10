@@ -1214,7 +1214,7 @@ async function connectLive() {
         $('login').close();$('signInButton').hidden=true;$('logout').hidden=false;
         $('office').hidden=current.role==='terrain';
         $('terrain').hidden=current.role==='office';
-        setWorkspace(current.role==='terrain'?'terrain':'office');
+        setWorkspace(current.role==='office'?'office':'terrain');
         $('connection').textContent='Conectando con el registro compartido…';
       },
       data:(type,rows,online)=>{
