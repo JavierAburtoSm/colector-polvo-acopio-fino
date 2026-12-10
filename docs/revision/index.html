@@ -169,7 +169,6 @@ header{align-items:center}
       </div>
       <label id="logisticsLabel" hidden>Gestión del faltante<select id="logisticsFilter"><option value="">Todas</option><option value="open">Por gestionar</option><option value="warehouse">Solicitado a bodega</option><option value="expeditor">En búsqueda con expedición</option><option value="located">Ubicado</option><option value="delivered">Entregado</option></select></label>
       <div class="stats" id="stats"></div>
-      <p class="muted" id="weight" hidden></p>
       <div class="row"><button id="csv">Exportar faltantes CSV</button><span class="muted" id="count"></span></div>
       <div id="list" aria-label="Resultados"></div>
       <section id="card" class="card" aria-label="Ficha de elemento" hidden></section>
@@ -207,6 +206,7 @@ const DUCT_ROWS = "DU\n01 1458 1096 200 4 1 36.9\n02 1450 1090 3000 4 1 550.3\n0
 const groups = ['Ductería', 'Equipos', 'Soporte del filtro', 'Accesos'];
 const names = {DU:'Ducto recto', RE:'Reducción', CU:'Curva rectangular', PE:'Pieza especial'};
 const pieces = [];
+const mountingDucts = [];
 const sections = ['Red exterior', 'Conexión filtro–ventilador', 'Soporte del filtro', 'Accesos'];
 const padded = n => String(n).padStart(2, '0');
 function add(mark, name, group, plan, dims, qty = 1, kg = null) {
@@ -235,6 +235,8 @@ for (const line of DUCT_ROWS.trim().split('\n')) {
   const items = add(mark,names[kind],0,'00300',dims,drawnQty,weight || null);
   if (qty === 1 && drawnQty > 1) items[0].id=mark;
   if (drawnQty !== qty) dims['Cantidad en tabla'] = qty;
+  // El avance sigue las cantidades de fabricación de la lámina 00300.
+  mountingDucts.push(...items.slice(0, qty));
   table[mark] = {radius:kind === 'CU' ? u/1000 : null, a:+a/1000, b:+b/1000, endA:kind === 'RE' ? u/1000 : +a/1000,
     endB:kind === 'RE' ? v/1000 : +b/1000, length:(kind === 'RE' ? w : kind === 'CU' ? u*1.2 : u)/1000,
     items};
@@ -745,18 +747,13 @@ function setMode(next, update=true) {
   if(update) render();
 }
 function renderStats() {
-  const base=pieces.filter(p=>groupActive(p) && (!$('group').value || p.group===Number($('group').value)));
   const counts={unknown:0,missing:0,working:0,done:0};
-  base.forEach(p=>counts[stateOf(p)]++);
-  const rate=base.length?Math.round(100*counts.done/base.length):0;
-  $('stats').innerHTML=[[`${counts.done}/${base.length} <small>${rate}%</small>`,'Montado'],[counts.missing,'Faltantes'],[counts.working,'En montaje'],[counts.unknown,'Sin verificar']]
+  mountingDucts.forEach(p=>counts[stateOf(p)]++);
+  const total=mountingDucts.length;
+  const rate=total?Math.round(100*counts.done/total):0;
+  $('stats').innerHTML=[[`${counts.done}/${total} <small>${rate}%</small>`,'Ductos montados'],[counts.missing,'Faltantes'],[counts.working,'En montaje'],[counts.unknown,'Sin verificar']]
     .map(([n,label])=>`<div class="stat"><b>${n}</b>${label}</div>`).join('');
-  $('stats').title='Avance por cantidad del inventario piloto en la vista y disciplina activas.';
-  const weighted=base.filter(p=>p.group===0 && p.kg>0);
-  const total=weighted.reduce((sum,p)=>sum+p.kg,0);
-  const installed=weighted.reduce((sum,p)=>sum+(stateOf(p)==='done'?p.kg:0),0);
-  $('weight').hidden=!total;
-  $('weight').textContent=total?`Ductería con peso informado · ${Math.round(installed).toLocaleString('es-CL')} / ${Math.round(total).toLocaleString('es-CL')} kg montados (${Math.round(installed*100/total)}%) · ${weighted.length}/${base.filter(p=>p.group===0).length} piezas con peso.`:'';
+  $('stats').title='Avance por cantidad de unidades de ductería de la lámina 00300 Rev. 8.';
 }
 function listMatches() {
   const tokens=$('query').value.trim().split(/\s+/).map(normalize).filter(Boolean);
